@@ -4,6 +4,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import {
   ActivityIndicator,
   Alert,
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -26,31 +27,27 @@ const TodoCard = ({ item }: { item: Todo }) => {
   const styles = useMemo(
     () =>
       StyleSheet.create({
-        todoItemWrapper: {
-          marginVertical: spacing.xs,
-        },
         todoItem: {
+          backgroundColor: colors.surface,
           flexDirection: "row",
           alignItems: "center",
           padding: spacing.base,
-          borderRadius: radii.xl,
-          borderWidth: 1,
-          borderColor: colors.border,
+          borderRadius: radii.full,
           shadowColor: colors.shadow,
           shadowOffset: {
             width: 0,
-            height: 4,
+            height: 1,
           },
-          shadowOpacity: 0.08,
-          shadowRadius: 10,
+          shadowOpacity: 2,
+          shadowRadius: 0,
           elevation: 4,
         },
         checkbox: {
-          marginRight: spacing.md,
+          marginInlineEnd: spacing.md,
         },
         checkboxInner: {
-          width: 24,
-          height: 24,
+          width: 32,
+          height: 32,
           borderRadius: radii.full,
           borderWidth: 2,
           justifyContent: "center",
@@ -60,16 +57,14 @@ const TodoCard = ({ item }: { item: Todo }) => {
           flex: 1,
         },
         todoText: {
-          fontSize: typography.bodyDefault.fontSize,
-          lineHeight: typography.bodyDefault.lineHeight,
-          fontWeight: typography.bodyDefault.fontWeight,
+          ...typography.bodyDefault,
+          fontWeight: "medium",
           color: colors.text,
-          alignItems: "center",
         },
         todoTextCompleted: {
           textDecorationLine: "line-through",
           color: colors.textSecondary,
-          opacity: 0.5,
+          opacity: 0.7,
         },
         todoActions: {
           flexDirection: "row",
@@ -83,6 +78,7 @@ const TodoCard = ({ item }: { item: Todo }) => {
           borderRadius: radii.full,
           justifyContent: "center",
           alignItems: "center",
+          backgroundColor: colors.backgrounds.iconContainer,
         },
         editContainer: {
           flex: 1,
@@ -101,6 +97,7 @@ const TodoCard = ({ item }: { item: Todo }) => {
         },
         editButtons: {
           flexDirection: "row",
+          justifyContent: "flex-end",
           gap: spacing.sm,
         },
         editButton: {
@@ -113,17 +110,17 @@ const TodoCard = ({ item }: { item: Todo }) => {
         },
         editButtonText: {
           color: "#ffffff",
-          fontSize: 13,
-          fontWeight: typography.buttonText.fontWeight,
+          fontSize: 14,
         },
       }),
     [
-      colors.border,
+      colors.surface,
       colors.shadow,
       colors.text,
       colors.textSecondary,
       colors.backgrounds.editInput,
       colors.primary,
+      colors.backgrounds.iconContainer,
     ],
   );
 
@@ -197,85 +194,72 @@ const TodoCard = ({ item }: { item: Todo }) => {
   }
 
   return (
-    <View style={styles.todoItemWrapper}>
-      <LinearGradient
-        colors={colors.gradients.surface}
-        end={{ x: 1, y: 1 }}
-        start={{ x: 0, y: 0 }}
-        style={styles.todoItem}
+    <Pressable style={styles.todoItem} onPress={handleToggleComplete}>
+      {/* checkbox */}
+      <TouchableOpacity
+        activeOpacity={0.7}
+        style={styles.checkbox}
+        onPress={handleToggleComplete}
       >
-        {/* checkbox */}
-        <TouchableOpacity
-          activeOpacity={0.7}
-          style={styles.checkbox}
-          onPress={handleToggleComplete}
+        <LinearGradient
+          colors={
+            item.isCompleted ? colors.gradients.success : colors.gradients.empty
+          }
+          style={[
+            styles.checkboxInner,
+            {
+              borderColor: item.isCompleted ? "transparent" : colors.border,
+            },
+          ]}
         >
-          {item.isCompleted ? (
-            <LinearGradient
-              colors={
-                item.isCompleted
-                  ? colors.gradients.success
-                  : colors.gradients.muted
-              }
-              style={[
-                styles.checkboxInner,
-                {
-                  borderColor: item.isCompleted ? "transparent" : colors.border,
-                },
-              ]}
-            >
-              {item.isCompleted && (
-                <FontAwesome6 color="#fff" name="check" size={14} />
-              )}
-            </LinearGradient>
-          ) : (
-            <View
-              style={[styles.checkboxInner, { borderColor: colors.border }]}
-            />
+          {item.isCompleted && (
+            <FontAwesome6 color="#fff" name="check" size={12} />
           )}
-        </TouchableOpacity>
+        </LinearGradient>
+      </TouchableOpacity>
 
-        {isEditing ? (
-          <View style={styles.editContainer}>
-            <TextInput
-              autoFocus
-              placeholder="Edit your task..."
-              placeholderTextColor={colors.textSecondary}
-              style={styles.editInput}
-              value={editText}
-              onChangeText={setEditText}
-            />
-            <View style={styles.editButtons}>
-              <TouchableOpacity activeOpacity={0.8} onPress={handleSaveEdit}>
-                <LinearGradient
-                  colors={colors.gradients.primary}
-                  style={styles.editButton}
-                >
-                  <FontAwesome6 color="#fff" name="check" size={14} />
-                  <Text style={styles.editButtonText}>Save</Text>
-                </LinearGradient>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={() => {
-                  setIsEditing(false);
-                  setEditText(item.text);
-                }}
+      {isEditing ? (
+        <View style={styles.editContainer}>
+          <TextInput
+            autoFocus
+            placeholder="Edit your task..."
+            placeholderTextColor={colors.textSecondary}
+            style={styles.editInput}
+            value={editText}
+            onChangeText={setEditText}
+          />
+          <View style={styles.editButtons}>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => {
+                setIsEditing(false);
+                setEditText(item.text);
+              }}
+            >
+              <LinearGradient
+                colors={colors.gradients.muted}
+                style={styles.editButton}
               >
-                <LinearGradient
-                  colors={colors.gradients.muted}
-                  style={styles.editButton}
-                >
-                  <FontAwesome6 color="#fff" name="xmark" size={14} />
-                  <Text style={styles.editButtonText}>Cancel</Text>
-                </LinearGradient>
-              </TouchableOpacity>
-            </View>
+                <FontAwesome6 color="#fff" name="xmark" size={14} />
+                <Text style={styles.editButtonText}>Cancel</Text>
+              </LinearGradient>
+            </TouchableOpacity>
+            <TouchableOpacity activeOpacity={0.8} onPress={handleSaveEdit}>
+              <LinearGradient
+                colors={colors.gradients.primary}
+                style={styles.editButton}
+              >
+                <FontAwesome6 color="#fff" name="check" size={14} />
+                <Text style={styles.editButtonText}>Save</Text>
+              </LinearGradient>
+            </TouchableOpacity>
           </View>
-        ) : (
+        </View>
+      ) : (
+        <>
           <View style={styles.todoTextContainer}>
             <Text
+              numberOfLines={1}
               style={[
                 styles.todoText,
                 item.isCompleted && styles.todoTextCompleted,
@@ -287,36 +271,25 @@ const TodoCard = ({ item }: { item: Todo }) => {
               )}
             </Text>
           </View>
-        )}
-
-        {!isEditing && (
           <View style={styles.todoActions}>
             <TouchableOpacity
               activeOpacity={0.8}
+              style={styles.actionButton}
               onPress={() => setIsEditing(true)}
             >
-              <LinearGradient
-                colors={colors.gradients.warning}
-                style={styles.actionButton}
-              >
-                <FontAwesome6 color="#fff" name="pencil" size={14} />
-              </LinearGradient>
+              <FontAwesome6 color={colors.warning} name="pencil" size={14} />
             </TouchableOpacity>
             <TouchableOpacity
               activeOpacity={0.8}
+              style={styles.actionButton}
               onPress={handleDeleteConfirmationAlert}
             >
-              <LinearGradient
-                colors={colors.gradients.danger}
-                style={styles.actionButton}
-              >
-                <FontAwesome6 color="#fff" name="trash" size={14} />
-              </LinearGradient>
+              <FontAwesome6 color={colors.danger} name="trash-alt" size={14} />
             </TouchableOpacity>
           </View>
-        )}
-      </LinearGradient>
-    </View>
+        </>
+      )}
+    </Pressable>
   );
 };
 

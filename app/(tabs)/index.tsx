@@ -26,15 +26,25 @@ export default function Index() {
     () =>
       StyleSheet.create({
         progressContainer: {
-          marginTop: spacing.xs,
+          marginTop: spacing.base,
         },
-        progressBarContainer: {
+        progressTextContainer: {
+          marginBottom: spacing.xs,
           flexDirection: "row",
-          alignItems: "center",
-          gap: spacing.base,
+          justifyContent: "space-between",
+        },
+        progressTitle: {
+          fontSize: 12,
+          fontWeight: "bold",
+          color: colors.textSecondary,
+          textTransform: "uppercase",
+        },
+        progressText: {
+          fontSize: 14,
+          fontWeight: "bold",
+          color: colors.textDarkPrimary,
         },
         progressBar: {
-          flex: 1,
           height: 8,
           borderRadius: radii.full,
           overflow: "hidden",
@@ -44,22 +54,15 @@ export default function Index() {
           height: "100%",
           borderRadius: radii.full,
         },
-        progressText: {
-          fontSize: 13,
-          fontWeight: "700",
-          minWidth: 40,
-          textAlign: "right",
-          color: colors.success,
-        },
         todoList: {
           flex: 1,
         },
         todoListContent: {
-          paddingHorizontal: spacing.gutter,
+          gap: spacing.md,
           paddingBottom: 100,
         },
       }),
-    [colors.border, colors.success],
+    [colors.border, colors.textSecondary, colors.textDarkPrimary],
   );
 
   const todos: Todo[] | undefined = useQuery(api.todos.getTodos);
@@ -91,27 +94,29 @@ export default function Index() {
       <SafeAreaView style={globalStyles.safeArea}>
         <Header
           subtitle={`${completedCount} of ${totalCount} Complete`}
-          title="Today's Tasks"
+          title="My Tasks"
           titleIcon="bolt"
         >
           <View style={styles.progressContainer}>
-            <View style={styles.progressBarContainer}>
-              <View style={styles.progressBar}>
-                <LinearGradient
-                  colors={colors.gradients.success}
-                  style={[
-                    styles.progressFill,
-                    { width: `${completedPercentage}%` },
-                  ]}
-                />
-              </View>
+            <View style={styles.progressTextContainer}>
+              <Text style={styles.progressTitle}>Progress</Text>
+
               <Text style={styles.progressText}>
                 {Math.round(completedPercentage)} %
               </Text>
             </View>
+
+            <View style={styles.progressBar}>
+              <LinearGradient
+                colors={colors.gradients.success}
+                style={[
+                  styles.progressFill,
+                  { width: `${completedPercentage}%` },
+                ]}
+              />
+            </View>
           </View>
         </Header>
-        <AddTodo />
         <FlatList
           contentContainerStyle={styles.todoListContent}
           data={todos}
@@ -126,6 +131,7 @@ export default function Index() {
           renderItem={({ item }: { item: Todo }) => <TodoCard item={item} />}
           style={styles.todoList}
         />
+        <AddTodo />
       </SafeAreaView>
     </LinearGradient>
   );

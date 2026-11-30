@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useMutation } from "convex/react";
-import { Alert, StyleSheet, TouchableOpacity } from "react-native";
+import { Alert, Pressable, StyleSheet } from "react-native";
 
 import VoiceRecordingModal from "@/components/VoiceRecordingModal";
 import { radii } from "@/constant/designToken";
@@ -26,7 +26,7 @@ const AddTodo = () => {
           borderColor: colors.borderActive,
           position: "absolute",
           bottom: 24,
-          right: 24,
+          right: 0,
           // iOS shadow
           shadowColor: colors.shadow,
           shadowOffset: { width: 0, height: 4 },
@@ -57,14 +57,14 @@ const AddTodo = () => {
   return (
     <>
       {/* Voice Input Trigger Button */}
-      <TouchableOpacity
+      <Pressable
         accessibilityLabel="Add Task"
         accessibilityRole="button"
         style={styles.addButton}
         onPress={() => setIsVoiceModalVisible(true)}
       >
         <FontAwesome6 color={colors.surface} name="plus" size={20} />
-      </TouchableOpacity>
+      </Pressable>
 
       {/* Voice Recording Modal */}
       <VoiceRecordingModal
