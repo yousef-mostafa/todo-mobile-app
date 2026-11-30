@@ -3,7 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { StyleSheet, Text, View } from "react-native";
 
 import { createGlobalStyles } from "@/assets/styles/global.styles";
-import { spacing, typography } from "@/constant/designToken";
+import { radii, spacing, typography } from "@/constant/designToken";
 import useTheme from "@/hooks/useTheme";
 
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
@@ -24,26 +24,22 @@ const Header = ({ title, titleIcon, subtitle, children }: Props) => {
     () =>
       StyleSheet.create({
         header: {
-          paddingHorizontal: spacing.gutter,
-          paddingVertical: spacing.xl,
-          paddingBottom: spacing.base,
+          backgroundColor: colors.surface,
+          padding: spacing.gutter,
+          marginVertical: spacing.base,
+          borderRadius: radii["5xl"],
         },
         title: {
-          fontSize: typography.titleApp.fontSize,
-          fontWeight: typography.titleApp.fontWeight,
-          lineHeight: typography.titleApp.lineHeight,
-          letterSpacing: typography.titleApp.letterSpacing,
-          marginBottom: spacing["2xs"],
+          ...typography.titleApp,
           color: colors.text,
         },
         subtitle: {
-          fontSize: typography.bodyMuted.fontSize,
-          fontWeight: typography.bodyMuted.fontWeight,
-          lineHeight: typography.bodyMuted.lineHeight,
+          marginTop: spacing["2xs"],
+          ...typography.bodyMuted,
           color: colors.textSecondary,
         },
       }),
-    [colors.textSecondary, colors.text],
+    [colors.textSecondary, colors.text, colors.card],
   );
 
   return (
@@ -53,12 +49,11 @@ const Header = ({ title, titleIcon, subtitle, children }: Props) => {
           colors={colors.gradients.primary}
           style={globalStyles.iconContainer}
         >
-          <FontAwesome6 color="#fff" name={titleIcon} size={24} />
+          <FontAwesome6 color="#fff" name={titleIcon} size={18} />
         </LinearGradient>
 
         <View style={globalStyles.fullWidthContainer}>
           <Text style={styles.title}>{title}</Text>
-
           {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
         </View>
       </View>

@@ -14,6 +14,7 @@ export const createGlobalStyles = (colors: ColorScheme) => {
     },
     safeArea: {
       flex: 1,
+      marginHorizontal: spacing.xl,
     },
     scrollView: {
       flex: 1,
@@ -26,12 +27,11 @@ export const createGlobalStyles = (colors: ColorScheme) => {
     titleContainer: {
       flexDirection: "row",
       alignItems: "center",
-      marginBottom: spacing.base,
     },
     iconContainer: {
       width: 48,
       height: 48,
-      borderRadius: radii.md,
+      borderRadius: radii.full,
       justifyContent: "center",
       alignItems: "center",
       marginRight: spacing.base,
