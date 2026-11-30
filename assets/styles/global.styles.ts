@@ -28,14 +28,6 @@ export const createGlobalStyles = (colors: ColorScheme) => {
       flexDirection: "row",
       alignItems: "center",
     },
-    iconContainer: {
-      width: 48,
-      height: 48,
-      borderRadius: radii.full,
-      justifyContent: "center",
-      alignItems: "center",
-      marginRight: spacing.base,
-    },
     fullWidthContainer: {
       flex: 1,
     },

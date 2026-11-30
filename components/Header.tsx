@@ -28,6 +28,15 @@ const Header = ({ title, titleIcon, subtitle, children }: Props) => {
           padding: spacing.gutter,
           marginVertical: spacing.base,
           borderRadius: radii["5xl"],
+          boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.05)",
+        },
+        iconContainer: {
+          width: 48,
+          height: 48,
+          borderRadius: radii.full,
+          justifyContent: "center",
+          alignItems: "center",
+          marginRight: spacing.base,
         },
         title: {
           ...typography.titleApp,
@@ -39,7 +48,7 @@ const Header = ({ title, titleIcon, subtitle, children }: Props) => {
           color: colors.textSecondary,
         },
       }),
-    [colors.textSecondary, colors.text, colors.card],
+    [colors.textSecondary, colors.text, colors.surface],
   );
 
   return (
@@ -47,7 +56,7 @@ const Header = ({ title, titleIcon, subtitle, children }: Props) => {
       <View style={globalStyles.titleContainer}>
         <LinearGradient
           colors={colors.gradients.primary}
-          style={globalStyles.iconContainer}
+          style={styles.iconContainer}
         >
           <FontAwesome6 color="#fff" name={titleIcon} size={18} />
         </LinearGradient>

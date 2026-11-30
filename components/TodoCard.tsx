@@ -33,14 +33,7 @@ const TodoCard = ({ item }: { item: Todo }) => {
           alignItems: "center",
           padding: spacing.base,
           borderRadius: radii.full,
-          shadowColor: colors.shadow,
-          shadowOffset: {
-            width: 0,
-            height: 1,
-          },
-          shadowOpacity: 2,
-          shadowRadius: 0,
-          elevation: 4,
+          boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.05)",
         },
         checkbox: {
           marginInlineEnd: spacing.md,
@@ -115,7 +108,6 @@ const TodoCard = ({ item }: { item: Todo }) => {
       }),
     [
       colors.surface,
-      colors.shadow,
       colors.text,
       colors.textSecondary,
       colors.backgrounds.editInput,
