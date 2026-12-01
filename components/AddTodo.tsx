@@ -28,7 +28,7 @@ const AddTodo = () => {
           bottom: 24,
           right: 0,
           // iOS shadow
-          shadowColor: colors.shadow,
+          shadowColor: "#000",
           shadowOffset: { width: 0, height: 4 },
           shadowOpacity: 0.25,
           shadowRadius: 6,
@@ -37,7 +37,7 @@ const AddTodo = () => {
           zIndex: 10,
         },
       }),
-    [colors.primary, colors.borderActive, colors.shadow],
+    [colors.primary, colors.borderActive],
   );
 
   const [isVoiceModalVisible, setIsVoiceModalVisible] =

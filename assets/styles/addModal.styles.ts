@@ -23,40 +23,36 @@ export const createAddModalStyles = (colors: ColorScheme) => {
       paddingHorizontal: spacing.gutter,
       paddingTop: spacing.base,
       paddingBottom: spacing["2xl"],
-      shadowColor: colors.shadow,
-      shadowOffset: { width: 0, height: -6 },
-      shadowOpacity: 0.15,
-      shadowRadius: 16,
-      elevation: 12,
     },
     handleBar: {
-      width: 40,
-      height: 4,
+      width: 50,
+      height: 6,
       borderRadius: radii.full,
       backgroundColor: colors.border,
-      marginBottom: spacing.base,
     },
     // header
     headerRow: {
       flexDirection: "row",
       justifyContent: "space-between",
       alignItems: "center",
-      width: "100%",
       marginBottom: spacing.base,
     },
     title: {
       ...typography.sectionTitle,
       color: colors.text,
+      marginBottom: 2,
     },
     subtitle: {
       ...typography.bodyMuted,
       color: colors.textSecondary,
     },
     closeButton: {
-      padding: 8,
+      width: 32,
+      height: 32,
       borderRadius: radii.full,
       justifyContent: "center",
       alignItems: "center",
+      backgroundColor: colors.cardSecondary,
     },
     // speech section
     speechContainer: {
@@ -70,13 +66,13 @@ export const createAddModalStyles = (colors: ColorScheme) => {
     timerPill: {
       flexDirection: "row",
       alignItems: "center",
-      gap: 6,
+      gap: spacing.sm,
       backgroundColor: colors.primaryContainer,
       paddingHorizontal: spacing.md,
       paddingVertical: spacing.xs,
       borderRadius: radii.full,
       borderWidth: 1,
-      borderColor: colors.borderActive,
+      borderColor: colors.primaryLight,
     },
     timerDot: {
       width: 8,
@@ -94,7 +90,7 @@ export const createAddModalStyles = (colors: ColorScheme) => {
       justifyContent: "center",
       gap: 4,
       height: 40,
-      marginVertical: spacing.md,
+      marginTop: spacing.base,
     },
     waveformBar: {
       width: 3.5,
@@ -126,6 +122,36 @@ export const createAddModalStyles = (colors: ColorScheme) => {
       shadowRadius: 10,
       elevation: 6,
     },
+    // lang
+    languageRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing.sm,
+    },
+    langWrapper: {
+      flexDirection: "row",
+      backgroundColor: colors.cardSecondary,
+      padding: 2,
+      borderRadius: radii.full,
+      borderWidth: 2,
+      borderColor: colors.border,
+    },
+    languageButton: {
+      borderRadius: radii.full,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.xs,
+    },
+    languageButtonActive: {
+      backgroundColor: colors.modal,
+    },
+    languageText: {
+      color: colors.textSecondary,
+      fontSize: 12,
+    },
+    languageTextActive: {
+      color: colors.textDarkPrimary,
+      fontWeight: "medium",
+    },
     // transcript
     previewCard: {
       width: "100%",
@@ -148,31 +174,6 @@ export const createAddModalStyles = (colors: ColorScheme) => {
       lineHeight: typography.bodyDefault.lineHeight,
       color: colors.text,
       minHeight: 48,
-    },
-    // lang
-    languageRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: spacing.xs,
-    },
-    languageButton: {
-      borderWidth: 1,
-      borderColor: colors.border,
-      borderRadius: radii.full,
-      paddingHorizontal: spacing.md,
-      paddingVertical: spacing.xs,
-    },
-    languageButtonActive: {
-      backgroundColor: colors.primaryContainer,
-      borderColor: colors.borderActive,
-    },
-    languageText: {
-      color: colors.textSecondary,
-      fontSize: 12,
-    },
-    languageTextActive: {
-      color: colors.primary,
-      fontWeight: "700",
     },
     // error
     errorContainer: {

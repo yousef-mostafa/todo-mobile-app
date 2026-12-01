@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import {
+  Animated,
   Button,
+  Easing,
   KeyboardAvoidingView,
   Linking,
   Modal,
@@ -26,6 +28,8 @@ interface Props {
   onSaveTranscript: (text: string) => void;
 }
 
+const WAVEFORM_HEIGHTS = [12, 22, 34, 18, 28, 38, 26, 16, 32, 20, 14];
+
 const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
   const { colors } = useTheme();
   const { speechLanguages, currentSpeechLang, setCurrentSpeechLang } =
@@ -39,6 +43,11 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
 
   const styles = useMemo(() => createAddModalStyles(colors), [colors]);
 
+  const [barAnims] = useState(() =>
+    WAVEFORM_HEIGHTS.map((h) => new Animated.Value(6 / h)),
+  );
+  const [waveOpacity] = useState(() => new Animated.Value(0.3));
+
   useEffect(() => {
     let timer: ReturnType<typeof setInterval>;
     if (visible && audio.isListening) {
@@ -48,6 +57,66 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
     }
     return () => clearInterval(timer);
   }, [visible, audio.isListening]);
+
+  useEffect(() => {
+    if (visible && audio.isListening) {
+      const opacityAnim = Animated.timing(waveOpacity, {
+        toValue: 0.9,
+        duration: 200,
+        useNativeDriver: true,
+      });
+      opacityAnim.start();
+
+      const waveAnimations = barAnims.map((anim, i) =>
+        Animated.sequence([
+          Animated.delay(i * 75),
+          Animated.loop(
+            Animated.sequence([
+              Animated.timing(anim, {
+                toValue: 1,
+                duration: 380,
+                easing: Easing.inOut(Easing.sin),
+                useNativeDriver: true,
+              }),
+              Animated.timing(anim, {
+                toValue: 0.3,
+                duration: 380,
+                easing: Easing.inOut(Easing.sin),
+                useNativeDriver: true,
+              }),
+            ]),
+          ),
+        ]),
+      );
+
+      waveAnimations.forEach((anim) => anim.start());
+
+      return () => {
+        opacityAnim.stop();
+        // waveAnimations.forEach((anim) => anim.stop());
+      };
+    }
+
+    const resetAnim = Animated.parallel([
+      Animated.timing(waveOpacity, {
+        toValue: 0.3,
+        duration: 200,
+        useNativeDriver: true,
+      }),
+      ...barAnims.map((anim, i) =>
+        Animated.timing(anim, {
+          toValue: 6 / WAVEFORM_HEIGHTS[i],
+          duration: 200,
+          useNativeDriver: true,
+        }),
+      ),
+    ]);
+    resetAnim.start();
+
+    return () => {
+      resetAnim.stop();
+    };
+  }, [visible, audio.isListening, barAnims, waveOpacity]);
 
   const handleClose = () => {
     audio.stopListening();
@@ -75,8 +144,6 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
   };
 
   const formattedTime = `00:${seconds < 10 ? `0${seconds}` : seconds}`;
-
-  const waveformHeights = [12, 22, 34, 18, 28, 38, 26, 16, 32, 20, 14];
 
   return (
     <Modal
@@ -120,14 +187,16 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
                       Create tasks automatically using your voice
                     </Text>
                   </View>
-                  {/* TODO: handle color */}
-                  <TouchableOpacity activeOpacity={0.8} onPress={onClose}>
-                    <LinearGradient
-                      colors={colors.gradients.empty}
-                      style={styles.closeButton}
-                    >
-                      <FontAwesome6 color="#000" name="xmark" size={18} />
-                    </LinearGradient>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={styles.closeButton}
+                    onPress={onClose}
+                  >
+                    <FontAwesome6
+                      color={colors.textSecondary}
+                      name="xmark"
+                      size={16}
+                    />
                   </TouchableOpacity>
                 </View>
 
@@ -149,14 +218,15 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
 
                   {/* Waveform Bars in Emerald */}
                   <View style={styles.waveformRow}>
-                    {waveformHeights.map((h, i) => (
-                      <View
+                    {WAVEFORM_HEIGHTS.map((h, i) => (
+                      <Animated.View
                         key={i}
                         style={[
                           styles.waveformBar,
                           {
-                            height: audio.isListening ? h : 6,
-                            opacity: audio.isListening ? 0.9 : 0.3,
+                            height: h,
+                            opacity: waveOpacity,
+                            transform: [{ scaleY: barAnims[i] }],
                           },
                         ]}
                       />
@@ -195,32 +265,35 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
                   {/* Language */}
                   <View style={styles.languageRow}>
                     <Text style={styles.previewLabel}>Language:</Text>
-                    {speechLanguages.map((item) => {
-                      const active = currentSpeechLang === item.key;
-                      return (
-                        <TouchableOpacity
-                          key={item.key}
-                          style={[
-                            styles.languageButton,
-                            active && styles.languageButtonActive,
-                          ]}
-                          onPress={() => setCurrentSpeechLang(item.key)}
-                        >
-                          <Text
+
+                    <View style={styles.langWrapper}>
+                      {speechLanguages.map((item) => {
+                        const active = currentSpeechLang === item.key;
+                        return (
+                          <TouchableOpacity
+                            key={item.key}
                             style={[
-                              styles.languageText,
-                              active && styles.languageTextActive,
+                              styles.languageButton,
+                              active && styles.languageButtonActive,
                             ]}
+                            onPress={() => setCurrentSpeechLang(item.key)}
                           >
-                            {item.label}
-                          </Text>
-                        </TouchableOpacity>
-                      );
-                    })}
+                            <Text
+                              style={[
+                                styles.languageText,
+                                active && styles.languageTextActive,
+                              ]}
+                            >
+                              {item.label}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
                   </View>
                 </View>
 
-                {/* Real-time Transcript Preview Box */}
+                {/* Transcript Preview Box */}
                 <View style={styles.previewCard}>
                   <Text style={styles.previewLabel}>Todo Text</Text>
                   <TextInput
