@@ -1,38 +1,32 @@
 import { useMemo } from "react";
 import { useMutation } from "convex/react";
-import { LinearGradient } from "expo-linear-gradient";
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { createGlobalStyles } from "@/assets/styles/global.styles";
 import { radii, spacing, typography } from "@/constant/designToken";
 import { api } from "@/convex/_generated/api";
 import useTheme from "@/hooks/useTheme";
 
+import FontAwesome from "@expo/vector-icons/FontAwesome";
 import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 
 const DangerZone = () => {
   const { colors } = useTheme();
 
-  const globalStyles = useMemo(() => createGlobalStyles(colors), [colors]);
-
   const styles = useMemo(
     () =>
       StyleSheet.create({
         sectionTitleDanger: {
-          fontSize: typography.sectionTitle.fontSize,
-          fontWeight: typography.sectionTitle.fontWeight,
-          lineHeight: typography.sectionTitle.lineHeight,
-          letterSpacing: typography.sectionTitle.letterSpacing,
-          marginBottom: spacing.base,
+          ...typography.sectionTitle,
           color: colors.danger,
         },
         actionButton: {
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
-          paddingVertical: spacing.base,
-          borderBottomWidth: 1,
-          borderBottomColor: colors.borderSubtle,
+          padding: spacing.base,
+          backgroundColor: colors.surface,
+          borderRadius: radii.xl,
+          boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.05)",
         },
         actionLeft: {
           flexDirection: "row",
@@ -42,18 +36,19 @@ const DangerZone = () => {
         actionIcon: {
           width: 36,
           height: 36,
-          borderRadius: radii.sm,
+          borderRadius: radii.full,
           justifyContent: "center",
           alignItems: "center",
           marginRight: spacing.base,
+          backgroundColor: colors.dangerLight,
         },
         actionTextDanger: {
           fontSize: typography.bodyDefault.fontSize,
           fontWeight: "600",
-          color: colors.danger,
+          color: colors.dangerDark,
         },
       }),
-    [colors.danger, colors.borderSubtle],
+    [colors.dangerDark, colors.surface, colors.danger, colors.dangerLight],
   );
 
   const clearAllTodos = useMutation(api.todos.resetApp);
@@ -84,11 +79,18 @@ const DangerZone = () => {
   };
 
   return (
-    <LinearGradient
-      colors={colors.gradients.surface}
-      style={globalStyles.section}
-    >
-      <Text style={styles.sectionTitleDanger}>Danger Zone</Text>
+    <View>
+      <View
+        style={{
+          flexDirection: "row",
+          gap: spacing.sm,
+          alignItems: "center",
+          marginBottom: spacing.base,
+        }}
+      >
+        <FontAwesome color={colors.danger} name="warning" size={15} />
+        <Text style={styles.sectionTitleDanger}>Danger Zone</Text>
+      </View>
 
       <TouchableOpacity
         activeOpacity={0.7}
@@ -96,21 +98,22 @@ const DangerZone = () => {
         onPress={handleResetApp}
       >
         <View style={styles.actionLeft}>
-          <LinearGradient
-            colors={colors.gradients.danger}
-            style={styles.actionIcon}
-          >
-            <FontAwesome6 color="#ffffff" name="trash" size={18} />
-          </LinearGradient>
-          <Text style={styles.actionTextDanger}>Reset App</Text>
+          <View style={styles.actionIcon}>
+            <FontAwesome6
+              color={colors.dangerDark}
+              name="trash-can"
+              size={16}
+            />
+          </View>
+          <View>
+            <Text style={styles.actionTextDanger}>Reset App Data</Text>
+            <Text style={{ color: colors.textSecondary }}>
+              Clear all todos and reset stats
+            </Text>
+          </View>
         </View>
-        <FontAwesome6
-          color={colors.textSecondary}
-          name="chevron-right"
-          size={18}
-        />
       </TouchableOpacity>
-    </LinearGradient>
+    </View>
   );
 };
 

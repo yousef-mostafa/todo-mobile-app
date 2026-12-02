@@ -96,6 +96,7 @@ export const colors = {
   amber400: "#fbbf24",
   amber500: "#f59e0b",
   amber600: "#d97706",
+  red200: "#FFDAD6",
   red400: "#f87171",
   red500: "#ef4444",
   red600: "#dc2626",
@@ -126,6 +127,8 @@ export interface ColorScheme {
   warning: string;
   warningLight: string;
   danger: string;
+  dangerLight: string;
+  dangerDark: string;
   info: string;
   infoLight: string;
   shadow: string;
@@ -168,7 +171,9 @@ export const lightColors: ColorScheme = {
   success: colors.emerald600,
   warning: colors.amber500,
   warningLight: "rgba(245, 158, 11 , .2)",
-  danger: colors.red600,
+  danger: colors.red500,
+  dangerLight: colors.red200,
+  dangerDark: colors.red600,
   info: colors.blue600,
   infoLight: "rgba(96, 165, 250 , .2)",
   shadow: colors.shadowLight,
@@ -211,7 +216,9 @@ export const darkColors: ColorScheme = {
   success: colors.emerald400,
   warning: colors.amber400,
   warningLight: "rgba(245, 158, 11 , .2)",
-  danger: colors.red400,
+  danger: colors.red500,
+  dangerLight: "rgba(239, 68, 68 , .2)",
+  dangerDark: colors.red400,
   info: colors.blue400,
   infoLight: "rgba(96, 165, 250 , .2)",
   shadow: colors.shadowDark,
