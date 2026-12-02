@@ -1,5 +1,4 @@
 import { ComponentProps, useMemo, useState } from "react";
-import { LinearGradient } from "expo-linear-gradient";
 import { StyleSheet, Switch, Text, View } from "react-native";
 
 import { createGlobalStyles } from "@/assets/styles/global.styles";
@@ -10,15 +9,15 @@ import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 
 interface PreferenceItem {
   key: string;
-  color: "primary" | "success" | "warning";
+  color: "cardSecondary" | "primaryLight";
   title: string;
   icon: ComponentProps<typeof FontAwesome6>["name"];
+  iconColor: "textSecondary" | "textDarkPrimary";
   value: boolean;
   onChange: () => void;
 }
 
 const Preferences = () => {
-  const [isAutoSync, setIsAutoSync] = useState(true);
   const [isNotificationsEnabled, setIsNotificationsEnabled] = useState(true);
 
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
@@ -44,7 +43,7 @@ const Preferences = () => {
         settingIcon: {
           width: 36,
           height: 36,
-          borderRadius: radii.sm,
+          borderRadius: radii.full,
           justifyContent: "center",
           alignItems: "center",
           marginRight: spacing.base,
@@ -61,64 +60,80 @@ const Preferences = () => {
   const items: PreferenceItem[] = [
     {
       key: "dark-mode",
-      color: "primary",
+      color: "cardSecondary",
       title: "Dark Mode",
       icon: "moon",
+      iconColor: "textSecondary",
       value: isDarkMode,
       onChange: toggleDarkMode,
     },
     {
       key: "notifications",
-      color: "success",
+      color: "primaryLight",
       title: "Notifications",
       icon: "bell",
+      iconColor: "textDarkPrimary",
       value: isNotificationsEnabled,
       onChange: () => setIsNotificationsEnabled((current) => !current),
-    },
-    {
-      key: "auto-sync",
-      color: "warning",
-      title: "Auto Sync",
-      icon: "arrows-rotate",
-      value: isAutoSync,
-      onChange: () => setIsAutoSync((current) => !current),
     },
   ];
 
   return (
-    <LinearGradient
-      colors={colors.gradients.surface}
-      style={globalStyles.section}
-    >
-      <Text style={globalStyles.sectionTitle}>Preferences</Text>
+    <View>
+      <View
+        style={{
+          flexDirection: "row",
+          gap: spacing.sm,
+          alignItems: "center",
+          marginBottom: spacing.base,
+        }}
+      >
+        <FontAwesome6 color={colors.textDarkPrimary} name="sliders" size={15} />
+        <Text style={globalStyles.sectionTitle}>App Preferences</Text>
+      </View>
 
-      {items.map((item, index) => (
-        <View
-          key={item.key}
-          style={[
-            styles.settingItem,
-            index === items.length - 1 && { borderBottomWidth: 0 },
-          ]}
-        >
-          <View style={styles.settingLeft}>
-            <LinearGradient
-              colors={colors.gradients[item.color]}
-              style={styles.settingIcon}
-            >
-              <FontAwesome6 color="#fff" name={item.icon} size={18} />
-            </LinearGradient>
-            <Text style={styles.settingText}>{item.title}</Text>
+      <View
+        style={{
+          backgroundColor: colors.surface,
+          borderRadius: radii.xl,
+          paddingHorizontal: spacing.base,
+          boxShadow: "0px 1px 2px 0px rgba(0, 0, 0, 0.05)",
+        }}
+      >
+        {items.map((item, index) => (
+          <View
+            key={item.key}
+            style={[
+              styles.settingItem,
+              index === items.length - 1 && { borderBottomWidth: 0 },
+            ]}
+          >
+            <View style={styles.settingLeft}>
+              <View
+                style={[
+                  styles.settingIcon,
+                  { backgroundColor: colors[item.color] },
+                ]}
+              >
+                <FontAwesome6
+                  color={colors[item.iconColor]}
+                  name={item.icon}
+                  size={16}
+                />
+              </View>
+              <Text style={styles.settingText}>{item.title}</Text>
+            </View>
+            <Switch
+              ios_backgroundColor={colors.border}
+              thumbColor={"#fff"}
+              trackColor={{ false: colors.border, true: colors[item.color] }}
+              value={item.value}
+              onValueChange={item.onChange}
+            />
           </View>
-          <Switch
-            ios_backgroundColor={colors.border}
-            thumbColor={"#fff"}
-            trackColor={{ false: colors.border, true: colors[item.color] }}
-            value={item.value}
-            onValueChange={item.onChange}
-          />
-        </View>
-      ))}
-    </LinearGradient>
+        ))}
+      </View>
+    </View>
   );
 };
 

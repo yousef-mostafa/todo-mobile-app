@@ -33,7 +33,6 @@ export const createGlobalStyles = (colors: ColorScheme) => {
     },
     section: {
       borderRadius: radii.xl,
-      padding: spacing.lg,
       borderWidth: 1,
       borderColor: colors.border,
       shadowColor: colors.shadow,

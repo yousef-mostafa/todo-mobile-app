@@ -75,6 +75,7 @@ export const typography = {
 export const colors = {
   white: "#ffffff",
   emerald50: "#ecfdf5",
+  emerald300: "rgba(130, 245, 193 , .5)",
   emerald400: "#34d399",
   emerald500: "#10b981",
   emerald600: "#059669",
@@ -123,8 +124,10 @@ export interface ColorScheme {
   borderActive: string;
   success: string;
   warning: string;
+  warningLight: string;
   danger: string;
   info: string;
+  infoLight: string;
   shadow: string;
   gradients: {
     background: [string, string];
@@ -152,20 +155,22 @@ export const lightColors: ColorScheme = {
   input: colors.slate50,
   modal: colors.white,
   text: colors.slate950,
-  textSecondary: colors.slate500,
+  textSecondary: colors.slate700,
   textDarkPrimary: colors.emerald700,
   textOnPrimary: colors.white,
   primary: colors.emerald500,
   primaryHover: colors.emerald600,
-  primaryLight: colors.emerald400,
+  primaryLight: colors.emerald300,
   primaryContainer: colors.emerald50,
   border: colors.slate200,
   borderSubtle: colors.slate100,
   borderActive: colors.emerald500,
   success: colors.emerald600,
   warning: colors.amber500,
-  danger: colors.red500,
-  info: colors.blue500,
+  warningLight: "rgba(245, 158, 11 , .2)",
+  danger: colors.red600,
+  info: colors.blue600,
+  infoLight: "rgba(96, 165, 250 , .2)",
   shadow: colors.shadowLight,
   gradients: {
     background: [colors.slate50, colors.slate200],
@@ -189,7 +194,7 @@ export const lightColors: ColorScheme = {
 export const darkColors: ColorScheme = {
   surface: colors.slate900,
   card: colors.navy900,
-  cardSecondary: colors.slate900,
+  cardSecondary: colors.slate700,
   input: colors.slate950,
   modal: colors.navy900,
   text: colors.slate50,
@@ -198,15 +203,17 @@ export const darkColors: ColorScheme = {
   textOnPrimary: colors.white,
   primary: colors.emerald500,
   primaryHover: colors.emerald600,
-  primaryLight: colors.emerald400,
+  primaryLight: "rgba(16, 185, 129 , .2)",
   primaryContainer: colors.emeraldAlpha15,
   border: colors.navy700,
   borderSubtle: colors.navy800,
   borderActive: colors.emerald400,
   success: colors.emerald400,
   warning: colors.amber400,
+  warningLight: "rgba(245, 158, 11 , .2)",
   danger: colors.red400,
   info: colors.blue400,
+  infoLight: "rgba(96, 165, 250 , .2)",
   shadow: colors.shadowDark,
   gradients: {
     background: [colors.navy950, colors.navy900],
