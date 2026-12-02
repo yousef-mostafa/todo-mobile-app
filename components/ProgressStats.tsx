@@ -11,10 +11,15 @@ import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 
 interface ProgressItem {
   key: string;
-  color: "info" | "success" | "warning";
+  color: "infoLight" | "primaryLight" | "warningLight";
   title: string;
   icon: ComponentProps<typeof FontAwesome6>["name"];
+  iconColor: "info" | "success" | "warning";
   value: number;
+  label: {
+    icon?: ComponentProps<typeof FontAwesome6>["name"];
+    text: string;
+  };
 }
 
 const ProgressStats = () => {
@@ -32,6 +37,7 @@ const ProgressStats = () => {
           position: "relative",
           flexDirection: "row",
           alignItems: "center",
+          justifyContent: "space-between",
           padding: spacing.base,
           borderRadius: radii["2xl"],
           backgroundColor: colors.surface,
@@ -73,28 +79,43 @@ const ProgressStats = () => {
     ? todos.filter((todo) => todo.isCompleted).length
     : 0;
   const activeTodos: number = totalTodos - completedTodos;
+  const ratio: number = Math.round((completedTodos * 100) / totalTodos);
 
   const items: ProgressItem[] = [
     {
       key: "total",
-      color: "info",
+      color: "infoLight",
       title: "Total Todos",
       icon: "list-check",
+      iconColor: "info",
       value: totalTodos,
+      label: {
+        icon: "folder-open",
+        text: "All items",
+      },
     },
     {
       key: "completed",
-      color: "success",
+      color: "primaryLight",
       title: "Completed",
       icon: "circle-check",
+      iconColor: "success",
       value: completedTodos,
+      label: {
+        text: "Ratio",
+      },
     },
     {
       key: "active",
-      color: "warning",
+      color: "warningLight",
       title: "Active",
       icon: "clock",
+      iconColor: "warning",
       value: activeTodos,
+      label: {
+        icon: "hourglass-start",
+        text: "In flow",
+      },
     },
   ];
 
@@ -120,22 +141,65 @@ const ProgressStats = () => {
         {items.map((item) => (
           <View
             key={item.key}
-            style={[styles.statCard, { borderLeftColor: colors[item.color] }]}
+            style={[
+              styles.statCard,
+              { borderLeftColor: colors[item.iconColor] },
+            ]}
           >
             <View
-              style={[styles.sideLine, { backgroundColor: colors[item.color] }]}
+              style={[
+                styles.sideLine,
+                { backgroundColor: colors[item.iconColor] },
+              ]}
             />
-            <View style={styles.statIcon}>
-              <FontAwesome6
-                color={colors[item.color]}
-                name={item.icon}
-                size={20}
-              />
-            </View>
+            <View style={{ flexDirection: "row" }}>
+              <View
+                style={[
+                  styles.statIcon,
+                  { backgroundColor: colors[item.color] },
+                ]}
+              >
+                <FontAwesome6
+                  color={colors[item.iconColor]}
+                  name={item.icon}
+                  size={20}
+                />
+              </View>
 
-            <View>
-              <Text style={styles.statNumber}>{item.value}</Text>
-              <Text style={styles.statLabel}>{item.title}</Text>
+              <View>
+                <Text style={styles.statNumber}>{item.value}</Text>
+                <Text style={styles.statLabel}>{item.title}</Text>
+              </View>
+            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 4,
+                borderRadius: 999,
+                paddingVertical: 6,
+                paddingHorizontal: 12,
+                backgroundColor: colors[item.color],
+              }}
+            >
+              {item.label.icon ? (
+                <FontAwesome6
+                  color={colors[item.iconColor]}
+                  name={item.icon}
+                  size={12}
+                />
+              ) : (
+                <Text style={{ color: colors[item.iconColor] }}>{ratio}%</Text>
+              )}
+              <Text
+                style={{
+                  color: colors[item.iconColor],
+                  fontSize: 12,
+                  fontWeight: "bold",
+                }}
+              >
+                {item.label.text}
+              </Text>
             </View>
           </View>
         ))}

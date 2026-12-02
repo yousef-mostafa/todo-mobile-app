@@ -1,7 +1,7 @@
 export const spacing = {
   "2xs": 2,
   xs: 4,
-  sm: 8,
+  sm: 6,
   md: 12,
   base: 16,
   lg: 20,
