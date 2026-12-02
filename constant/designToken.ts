@@ -162,7 +162,7 @@ export const lightColors: ColorScheme = {
   border: colors.slate200,
   borderSubtle: colors.slate100,
   borderActive: colors.emerald500,
-  success: colors.emerald500,
+  success: colors.emerald600,
   warning: colors.amber500,
   danger: colors.red500,
   info: colors.blue500,

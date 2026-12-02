@@ -129,6 +129,7 @@ export default function Index() {
             />
           }
           renderItem={({ item }: { item: Todo }) => <TodoCard item={item} />}
+          showsVerticalScrollIndicator={false}
           style={styles.todoList}
         />
         <AddTodo />

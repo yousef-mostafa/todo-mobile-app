@@ -20,7 +20,6 @@ const SettingsTab = () => {
     () =>
       StyleSheet.create({
         content: {
-          paddingHorizontal: spacing.gutter,
           gap: spacing.base,
           paddingBottom: 120,
         },
@@ -34,7 +33,11 @@ const SettingsTab = () => {
       style={globalStyles.container}
     >
       <SafeAreaView style={globalStyles.safeArea}>
-        <Header title="Settings" titleIcon="gear" />
+        <Header
+          subtitle="Productivity metrics & controls"
+          title="Configuration"
+          titleIcon="sliders"
+        />
 
         <ScrollView
           contentContainerStyle={styles.content}

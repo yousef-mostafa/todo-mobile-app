@@ -7,6 +7,24 @@ import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 const TabsLayout = () => {
   const { colors, spacing, typography } = useTheme();
 
+  const routes = [
+    {
+      name: "index",
+      title: "Todos",
+      icon: "bolt",
+    },
+    // {
+    //   name: "profile",
+    //   title: "Profile",
+    //   icon: "user",
+    // },
+    {
+      name: "settings",
+      title: "Settings",
+      icon: "gear",
+    },
+  ];
+
   return (
     <Tabs
       screenOptions={{
@@ -28,33 +46,22 @@ const TabsLayout = () => {
         headerShown: false,
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "Todos",
-          tabBarIcon: ({ color, size }) => (
-            <FontAwesome6 color={color as string} name="bolt" size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: "Profile",
-          tabBarIcon: ({ color, size }) => (
-            <FontAwesome6 color={color as string} name="user" size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: "Settings",
-          tabBarIcon: ({ color, size }) => (
-            <FontAwesome6 color={color as string} name="gear" size={size} />
-          ),
-        }}
-      />
+      {routes.map((route) => (
+        <Tabs.Screen
+          key={route.name}
+          name={route.name}
+          options={{
+            title: route.title,
+            tabBarIcon: ({ color, size }) => (
+              <FontAwesome6
+                color={color as string}
+                name={route.icon}
+                size={size}
+              />
+            ),
+          }}
+        />
+      ))}
     </Tabs>
   );
 };

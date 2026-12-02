@@ -29,7 +29,6 @@ const ProfileTab = () => {
     () =>
       StyleSheet.create({
         content: {
-          paddingHorizontal: spacing.gutter,
           gap: spacing.base,
           paddingBottom: 120,
         },

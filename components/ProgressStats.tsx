@@ -1,6 +1,5 @@
 import { ComponentProps, useMemo } from "react";
 import { useQuery } from "convex/react";
-import { LinearGradient } from "expo-linear-gradient";
 import { StyleSheet, Text, View } from "react-native";
 
 import { createGlobalStyles } from "@/assets/styles/global.styles";
@@ -12,7 +11,7 @@ import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
 
 interface ProgressItem {
   key: string;
-  color: "primary" | "success" | "warning";
+  color: "info" | "success" | "warning";
   title: string;
   icon: ComponentProps<typeof FontAwesome6>["name"];
   value: number;
@@ -30,40 +29,42 @@ const ProgressStats = () => {
           gap: spacing.md,
         },
         statCard: {
+          position: "relative",
           flexDirection: "row",
           alignItems: "center",
           padding: spacing.base,
-          borderRadius: radii.lg,
-          borderLeftWidth: 4,
-          borderWidth: 1,
-          borderColor: colors.borderSubtle,
+          borderRadius: radii["2xl"],
+          backgroundColor: colors.surface,
+          boxShadow: "0px 1px 2px 0px rgba(0,0,0,.05)",
+          overflow: "hidden",
         },
-        statIconContainer: {
-          marginRight: spacing.base,
+        sideLine: {
+          position: "absolute",
+          height: 100,
+          width: 6,
+          start: 0,
+          top: 0,
         },
         statIcon: {
-          width: 40,
-          height: 40,
-          borderRadius: radii.full,
+          marginHorizontal: spacing.base,
+          width: 48,
+          height: 48,
+          borderRadius: radii.lg,
           justifyContent: "center",
           alignItems: "center",
+          backgroundColor: colors.border,
         },
         statNumber: {
-          fontSize: typography.metricLarge.fontSize,
-          fontWeight: typography.metricLarge.fontWeight,
-          lineHeight: typography.metricLarge.lineHeight,
-          letterSpacing: typography.metricLarge.letterSpacing,
+          ...typography.metricLarge,
           color: colors.text,
         },
         statLabel: {
-          fontSize: typography.bodyMuted.fontSize,
-          fontWeight: typography.bodyMuted.fontWeight,
-          lineHeight: typography.bodyMuted.lineHeight,
+          ...typography.bodyMuted,
           marginTop: spacing["2xs"],
           color: colors.textSecondary,
         },
       }),
-    [colors.borderSubtle, colors.text, colors.textSecondary],
+    [colors.border, colors.text, colors.textSecondary, colors.surface],
   );
 
   const todos = useQuery(api.todos.getTodos);
@@ -76,9 +77,9 @@ const ProgressStats = () => {
   const items: ProgressItem[] = [
     {
       key: "total",
-      color: "primary",
+      color: "info",
       title: "Total Todos",
-      icon: "layer-group",
+      icon: "list-check",
       value: totalTodos,
     },
     {
@@ -98,36 +99,48 @@ const ProgressStats = () => {
   ];
 
   return (
-    <LinearGradient
-      colors={colors.gradients.surface}
-      style={globalStyles.section}
-    >
-      <Text style={globalStyles.sectionTitle}>Progress Stats</Text>
+    <View>
+      <View
+        style={{
+          flexDirection: "row",
+          gap: spacing.sm,
+          alignItems: "center",
+          marginBottom: spacing.base,
+        }}
+      >
+        <FontAwesome6
+          color={colors.textDarkPrimary}
+          name="square-poll-vertical"
+          size={15}
+        />
+        <Text style={globalStyles.sectionTitle}>Progress Stats</Text>
+      </View>
 
       <View style={styles.statsContainer}>
         {items.map((item) => (
-          <LinearGradient
+          <View
             key={item.key}
-            colors={colors.gradients.background}
             style={[styles.statCard, { borderLeftColor: colors[item.color] }]}
           >
-            <View style={styles.statIconContainer}>
-              <LinearGradient
-                colors={colors.gradients[item.color]}
-                style={styles.statIcon}
-              >
-                <FontAwesome6 color="#fff" name={item.icon} size={20} />
-              </LinearGradient>
+            <View
+              style={[styles.sideLine, { backgroundColor: colors[item.color] }]}
+            />
+            <View style={styles.statIcon}>
+              <FontAwesome6
+                color={colors[item.color]}
+                name={item.icon}
+                size={20}
+              />
             </View>
 
             <View>
               <Text style={styles.statNumber}>{item.value}</Text>
               <Text style={styles.statLabel}>{item.title}</Text>
             </View>
-          </LinearGradient>
+          </View>
         ))}
       </View>
-    </LinearGradient>
+    </View>
   );
 };
 

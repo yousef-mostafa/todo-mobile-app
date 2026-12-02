@@ -50,7 +50,6 @@ export const createGlobalStyles = (colors: ColorScheme) => {
       fontWeight: typography.sectionTitle.fontWeight,
       lineHeight: typography.sectionTitle.lineHeight,
       letterSpacing: typography.sectionTitle.letterSpacing,
-      marginBottom: spacing.base,
       color: colors.text,
     },
   });
