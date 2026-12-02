@@ -1,6 +1,7 @@
 import { useMemo } from "react";
+import Constants from "expo-constants";
 import { LinearGradient } from "expo-linear-gradient";
-import { ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { createGlobalStyles } from "@/assets/styles/global.styles";
@@ -10,6 +11,8 @@ import Preferences from "@/components/Preferences";
 import ProgressStats from "@/components/ProgressStats";
 import { spacing } from "@/constant/designToken";
 import useTheme from "@/hooks/useTheme";
+
+const version = Constants.expoConfig?.version ?? "0.0.0";
 
 const SettingsTab = () => {
   const { colors } = useTheme();
@@ -47,6 +50,28 @@ const SettingsTab = () => {
           <ProgressStats />
           <Preferences />
           <DangerZone />
+
+          <View
+            style={{ flex: 1, alignItems: "center", gap: 4, marginTop: 28 }}
+          >
+            <Text
+              style={{
+                fontSize: 12,
+                fontWeight: "bold",
+                color: colors.textSecondary,
+              }}
+            >
+              {`TaskFlow v${version}`}
+            </Text>
+            <Text
+              style={{
+                fontSize: 14,
+                color: colors.textSecondary,
+              }}
+            >
+              Designed for everyday focus & calm
+            </Text>
+          </View>
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>
