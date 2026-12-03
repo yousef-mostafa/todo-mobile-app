@@ -79,6 +79,7 @@ export default function useAudio() {
     transcript,
     permanentlyDenied,
     error,
+    setTranscript,
     startListening,
     stopListening,
   };

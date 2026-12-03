@@ -122,6 +122,7 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
   function reset() {
     setSeconds(0);
     setEditedTranscript("");
+    audio.setTranscript("");
     setHasEditedTranscript(false);
   }
 
