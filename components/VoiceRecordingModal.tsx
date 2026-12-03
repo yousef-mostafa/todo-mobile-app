@@ -9,6 +9,7 @@ import {
   Modal,
   Platform,
   Pressable,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -156,197 +157,191 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={styles.backdrop}
       >
-        <Pressable onPress={handleClose}>
-          <Pressable
-            style={styles.sheetContainer}
-            onPress={(e) => e.stopPropagation()}
-          >
-            {/* Sheet Handle */}
-            <View style={{ alignItems: "center", flex: 1, marginBottom: 8 }}>
-              <View style={styles.handleBar} />
-            </View>
+        <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
+        <View style={styles.sheetContainer}>
+          {/* Sheet Handle */}
+          <View style={{ alignItems: "center", flex: 1, marginBottom: 8 }}>
+            <View style={styles.handleBar} />
+          </View>
 
-            {audio.permanentlyDenied ? (
-              <View>
-                <Text>
-                  Microphone access is disabled. Enable it in Settings to record
-                  audio.
-                </Text>
-                <Button
-                  title="Open Settings"
-                  onPress={() => Linking.openSettings()}
-                />
+          {audio.permanentlyDenied ? (
+            <View>
+              <Text>
+                Microphone access is disabled. Enable it in Settings to record
+                audio.
+              </Text>
+              <Button
+                title="Open Settings"
+                onPress={() => Linking.openSettings()}
+              />
+            </View>
+          ) : (
+            <>
+              {/* Header Row */}
+              <View style={styles.headerRow}>
+                <View>
+                  <Text style={styles.title}>Task Input</Text>
+                  <Text style={styles.subtitle}>
+                    Create tasks automatically using your voice
+                  </Text>
+                </View>
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={styles.closeButton}
+                  onPress={onClose}
+                >
+                  <FontAwesome6
+                    color={colors.textSecondary}
+                    name="xmark"
+                    size={16}
+                  />
+                </TouchableOpacity>
               </View>
-            ) : (
-              <>
-                {/* Header Row */}
-                <View style={styles.headerRow}>
-                  <View>
-                    <Text style={styles.title}>Task Input</Text>
-                    <Text style={styles.subtitle}>
-                      Create tasks automatically using your voice
-                    </Text>
-                  </View>
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    style={styles.closeButton}
-                    onPress={onClose}
-                  >
-                    <FontAwesome6
-                      color={colors.textSecondary}
-                      name="xmark"
-                      size={16}
-                    />
-                  </TouchableOpacity>
+
+              {/* speech to text */}
+              <View style={styles.speechContainer}>
+                <View style={styles.timerPill}>
+                  <View
+                    style={[
+                      styles.timerDot,
+                      {
+                        backgroundColor: audio.isListening
+                          ? colors.danger
+                          : colors.textSecondary,
+                      },
+                    ]}
+                  />
+                  <Text style={styles.timerText}>{formattedTime} </Text>
                 </View>
 
-                {/* speech to text */}
-                <View style={styles.speechContainer}>
-                  <View style={styles.timerPill}>
-                    <View
+                {/* Waveform Bars in Emerald */}
+                <View style={styles.waveformRow}>
+                  {WAVEFORM_HEIGHTS.map((h, i) => (
+                    <Animated.View
+                      key={i}
                       style={[
-                        styles.timerDot,
+                        styles.waveformBar,
                         {
-                          backgroundColor: audio.isListening
-                            ? colors.danger
-                            : colors.textSecondary,
+                          height: h,
+                          opacity: waveOpacity,
+                          transform: [{ scaleY: barAnims[i] }],
                         },
                       ]}
                     />
-                    <Text style={styles.timerText}>{formattedTime} </Text>
-                  </View>
-
-                  {/* Waveform Bars in Emerald */}
-                  <View style={styles.waveformRow}>
-                    {WAVEFORM_HEIGHTS.map((h, i) => (
-                      <Animated.View
-                        key={i}
-                        style={[
-                          styles.waveformBar,
-                          {
-                            height: h,
-                            opacity: waveOpacity,
-                            transform: [{ scaleY: barAnims[i] }],
-                          },
-                        ]}
-                      />
-                    ))}
-                  </View>
-
-                  {/* Pulsing Microphone Button in Emerald */}
-                  <View style={styles.micButtonWrapper}>
-                    <View
-                      style={[
-                        styles.micPulseRing,
-                        { opacity: audio.isListening ? 0.8 : 0.2 },
-                      ]}
-                    />
-                    <TouchableOpacity
-                      activeOpacity={0.8}
-                      onPress={toggleRecording}
-                    >
-                      <LinearGradient
-                        colors={colors.gradients.primary}
-                        style={styles.micButton}
-                      >
-                        <FontAwesome6
-                          color="#ffffff"
-                          name={
-                            audio.isListening
-                              ? "microphone"
-                              : "microphone-slash"
-                          }
-                          size={30}
-                        />
-                      </LinearGradient>
-                    </TouchableOpacity>
-                  </View>
-
-                  {/* Language */}
-                  <View style={styles.languageRow}>
-                    <Text style={styles.previewLabel}>Language:</Text>
-
-                    <View style={styles.langWrapper}>
-                      {speechLanguages.map((item) => {
-                        const active = currentSpeechLang === item.key;
-                        return (
-                          <TouchableOpacity
-                            key={item.key}
-                            style={[
-                              styles.languageButton,
-                              active && styles.languageButtonActive,
-                            ]}
-                            onPress={() => setCurrentSpeechLang(item.key)}
-                          >
-                            <Text
-                              style={[
-                                styles.languageText,
-                                active && styles.languageTextActive,
-                              ]}
-                            >
-                              {item.label}
-                            </Text>
-                          </TouchableOpacity>
-                        );
-                      })}
-                    </View>
-                  </View>
+                  ))}
                 </View>
 
-                {/* Transcript Preview Box */}
-                <View style={styles.previewCard}>
-                  <Text style={styles.previewLabel}>Todo Text</Text>
-                  <TextInput
-                    multiline
-                    placeholder="Speaking or Typing..."
-                    placeholderTextColor={colors.textSecondary}
-                    style={styles.previewInput}
-                    value={transcript}
-                    onChangeText={(text) => {
-                      setEditedTranscript(text);
-                      setHasEditedTranscript(true);
-                    }}
+                {/* Pulsing Microphone Button in Emerald */}
+                <View style={styles.micButtonWrapper}>
+                  <View
+                    style={[
+                      styles.micPulseRing,
+                      { opacity: audio.isListening ? 0.8 : 0.2 },
+                    ]}
                   />
-                </View>
-
-                {/* Error */}
-                {audio.error && (
-                  <View style={styles.errorContainer}>
-                    <Text accessibilityRole="alert" style={styles.errorText}>
-                      {audio.error}
-                    </Text>
-                  </View>
-                )}
-
-                {/* Bottom Action */}
-                <View style={styles.action}>
-                  <TouchableOpacity
-                    activeOpacity={0.7}
-                    style={[styles.actionBtn, styles.cancelButton]}
-                    onPress={handleClose}
-                  >
-                    <Text style={styles.cancelText}>Cancel</Text>
-                  </TouchableOpacity>
-
                   <TouchableOpacity
                     activeOpacity={0.8}
-                    style={{ flex: 1 }}
-
-                    onPress={handleDone}
+                    onPress={toggleRecording}
                   >
                     <LinearGradient
                       colors={colors.gradients.primary}
-                      style={styles.actionBtn}
+                      style={styles.micButton}
                     >
-                      <FontAwesome6 color="#ffffff" name="check" size={18} />
-                      <Text style={styles.doneText}>Add Task</Text>
+                      <FontAwesome6
+                        color="#ffffff"
+                        name={
+                          audio.isListening ? "microphone" : "microphone-slash"
+                        }
+                        size={30}
+                      />
                     </LinearGradient>
                   </TouchableOpacity>
                 </View>
-              </>
-            )}
-          </Pressable>
-        </Pressable>
+
+                {/* Language */}
+                <View style={styles.languageRow}>
+                  <Text style={styles.previewLabel}>Language:</Text>
+
+                  <View style={styles.langWrapper}>
+                    {speechLanguages.map((item) => {
+                      const active = currentSpeechLang === item.key;
+                      return (
+                        <TouchableOpacity
+                          key={item.key}
+                          style={[
+                            styles.languageButton,
+                            active && styles.languageButtonActive,
+                          ]}
+                          onPress={() => setCurrentSpeechLang(item.key)}
+                        >
+                          <Text
+                            style={[
+                              styles.languageText,
+                              active && styles.languageTextActive,
+                            ]}
+                          >
+                            {item.label}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </View>
+              </View>
+
+              {/* Transcript Preview Box */}
+              <View style={styles.previewCard}>
+                <Text style={styles.previewLabel}>Todo Text</Text>
+                <TextInput
+                  multiline
+                  placeholder="Speaking or Typing..."
+                  placeholderTextColor={colors.textSecondary}
+                  style={styles.previewInput}
+                  value={transcript}
+                  onChangeText={(text) => {
+                    setEditedTranscript(text);
+                    setHasEditedTranscript(true);
+                  }}
+                />
+              </View>
+
+              {/* Error */}
+              {audio.error && (
+                <View style={styles.errorContainer}>
+                  <Text accessibilityRole="alert" style={styles.errorText}>
+                    {audio.error}
+                  </Text>
+                </View>
+              )}
+
+              {/* Bottom Action */}
+              <View style={styles.action}>
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  style={[styles.actionBtn, styles.cancelButton]}
+                  onPress={handleClose}
+                >
+                  <Text style={styles.cancelText}>Cancel</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  style={{ flex: 1 }}
+
+                  onPress={handleDone}
+                >
+                  <LinearGradient
+                    colors={colors.gradients.primary}
+                    style={styles.actionBtn}
+                  >
+                    <FontAwesome6 color="#ffffff" name="check" size={18} />
+                    <Text style={styles.doneText}>Add Task</Text>
+                  </LinearGradient>
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
+        </View>
       </KeyboardAvoidingView>
     </Modal>
   );

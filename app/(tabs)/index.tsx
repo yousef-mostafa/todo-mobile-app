@@ -118,8 +118,12 @@ export default function Index() {
           </View>
         </Header>
         <FlatList
-          contentContainerStyle={styles.todoListContent}
+          contentContainerStyle={[
+            styles.todoListContent,
+            !todos.length && { flex: 1, justifyContent: "center" },
+          ]}
           data={todos}
+          keyboardShouldPersistTaps="handled"
           keyExtractor={(item) => item._id}
           ListEmptyComponent={
             <EmptyState

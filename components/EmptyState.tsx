@@ -53,7 +53,7 @@ const EmptyState = ({ icon = "ban", title, subtitle }: Props) => {
   return (
     <View style={styles.emptyContainer}>
       <LinearGradient
-        colors={colors.gradients.empty}
+        colors={colors.gradients.surface}
         style={styles.emptyIconContainer}
       >
         <FontAwesome6 color={colors.textSecondary} name={icon} size={48} />

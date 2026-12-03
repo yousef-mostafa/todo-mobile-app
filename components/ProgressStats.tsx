@@ -69,6 +69,15 @@ const ProgressStats = () => {
           marginTop: spacing["2xs"],
           color: colors.textSecondary,
         },
+
+        tagContainer: {
+          flexDirection: "row",
+          alignItems: "center",
+          gap: spacing.xs,
+          borderRadius: radii.full,
+          paddingVertical: spacing.sm,
+          paddingHorizontal: spacing.md,
+        },
       }),
     [colors.border, colors.text, colors.textSecondary, colors.surface],
   );
@@ -79,7 +88,7 @@ const ProgressStats = () => {
     ? todos.filter((todo) => todo.isCompleted).length
     : 0;
   const activeTodos: number = totalTodos - completedTodos;
-  const ratio: number = Math.round((completedTodos * 100) / totalTodos);
+  const ratio: number = Math.round((completedTodos * 100) / totalTodos) || 0;
 
   const items: ProgressItem[] = [
     {
@@ -172,15 +181,10 @@ const ProgressStats = () => {
               </View>
             </View>
             <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 4,
-                borderRadius: 999,
-                paddingVertical: 6,
-                paddingHorizontal: 12,
-                backgroundColor: colors[item.color],
-              }}
+              style={[
+                styles.tagContainer,
+                { backgroundColor: colors[item.color] },
+              ]}
             >
               {item.label.icon ? (
                 <FontAwesome6
@@ -189,7 +193,11 @@ const ProgressStats = () => {
                   size={12}
                 />
               ) : (
-                <Text style={{ color: colors[item.iconColor] }}>{ratio}%</Text>
+                <Text
+                  style={{ color: colors[item.iconColor], fontWeight: "bold" }}
+                >
+                  {ratio}%
+                </Text>
               )}
               <Text
                 style={{
