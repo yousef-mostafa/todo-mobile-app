@@ -119,9 +119,15 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
     };
   }, [visible, audio.isListening, barAnims, waveOpacity]);
 
+  function reset() {
+    setSeconds(0);
+    setEditedTranscript("");
+    setHasEditedTranscript(false);
+  }
+
   const handleClose = () => {
     audio.stopListening();
-    setSeconds(0);
+    reset();
     onClose();
   };
 
@@ -131,9 +137,7 @@ const VoiceRecordingModal = ({ visible, onClose, onSaveTranscript }: Props) => {
       return;
     }
 
-    setSeconds(0);
-    setEditedTranscript("");
-    setHasEditedTranscript(false);
+    reset();
     await audio.startListening();
   };
 
